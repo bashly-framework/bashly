@@ -42,18 +42,13 @@ describe Settings do
         subject.source_dir = nil
       end
 
-      after { ENV['BASHLY_SETTINGS_PATH'] = nil }
-
       it 'returns the value from the settings file' do
         expect(subject.source_dir).to eq 'from-var'
       end
     end
 
     context 'when its corresponding env var is set' do
-      let(:original_value) { ENV['BASHLY_TAB_INDENT'] }
-
       before { described_class.tab_indent = nil }
-      after { ENV['BASHLY_TAB_INDENT'] = original_value }
 
       it 'returns true when the env var is truthy' do
         %w[1 true yes].each do |value|
@@ -112,7 +107,6 @@ describe Settings do
   describe '::extra_lib_dirs' do
     context 'when set using env var as a comma delimited string' do
       before { ENV['BASHLY_EXTRA_LIB_DIRS'] = 'one,two' }
-      after { ENV['BASHLY_EXTRA_LIB_DIRS'] = nil }
 
       it 'converts comma delimited string to an array' do
         expect(subject.extra_lib_dirs).to match_array %w[one two]
@@ -168,13 +162,10 @@ describe Settings do
     end
 
     it 'accepts the setting from the environment' do
-      original_value = ENV['BASHLY_COMPLETIONS']
       ENV['BASHLY_COMPLETIONS'] = 'zsh,bash'
       subject.completions = nil
 
       expect(subject.completion_shells).to eq %w[zsh bash]
-    ensure
-      ENV['BASHLY_COMPLETIONS'] = original_value
     end
 
     it 'rejects invalid values' do

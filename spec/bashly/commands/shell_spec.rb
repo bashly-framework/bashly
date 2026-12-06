@@ -19,7 +19,6 @@ describe Commands::Shell do
 
   describe 'in-terminal commands' do
     before do
-      ENV['BASHLY_SHELL'] = nil
       allow(Reline).to receive(:readline).and_return(*input)
     end
 
